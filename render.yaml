@@ -22,3 +22,7 @@ services:
         value: '8'
       - key: KANSHAN_TRUST_PROXY
         value: '1'
+      - key: KANSHAN_PUBLIC_ZHIHU_SECRET
+        sync: false
+      - key: KANSHAN_ZHIHU_INCLUDED_QUOTA
+        value: '0'
