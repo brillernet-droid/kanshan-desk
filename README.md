@@ -14,6 +14,8 @@
 
 ---
 
+本项目为 [知乎黑客松 S3 · 湾区共创季](https://hackathon-s3.event.zhihu.com/) 参赛项目，探索软硬件协同的 AI 工作伙伴。
+
 ## 开始体验
 
 **[打开看山同桌 →](https://154.8.219.68)** 无需登录或填写 API Key，限量体验。
@@ -73,7 +75,9 @@ flowchart LR
 
 ## 维护者与致谢
 
-维护者：[@brillernet-droid](https://github.com/brillernet-droid)。其他贡献以 Git 提交记录和合并的 Pull Request 为准。
+维护者：[Liu,Shuning](https://github.com/brillernet-droid)（[@brillernet-droid](https://github.com/brillernet-droid)）。
+
+欢迎产品、设计、开发、测试和内容等不同形式的贡献；成员署名与贡献说明在本人确认后补充。
 
 感谢知乎黑客松提供的创作场景与刘看山形象素材，以及项目依赖的开源工具。角色素材来自知乎，不代表本项目由知乎官方出品或背书。
 
