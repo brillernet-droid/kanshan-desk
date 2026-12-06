@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: kanshan-desk
+    runtime: docker
+    dockerfilePath: ./Dockerfile.public
+    plan: starter
+    numInstances: 1
+    healthCheckPath: /api/health
+    autoDeployTrigger: off
+    disk:
+      name: public-data
+      mountPath: /var/data/kanshan
+      sizeGB: 1
+    envVars:
+      - key: KANSHAN_PUBLIC_ORIGIN
+        sync: false
+      - key: KANSHAN_PUBLIC_MODEL_KEY
+        sync: false
+      - key: KANSHAN_PUBLIC_VOICE_KEY
+        sync: false
+      - key: KANSHAN_PUBLIC_CNY_PER_USD
+        value: '8'
+      - key: KANSHAN_TRUST_PROXY
+        value: '1'

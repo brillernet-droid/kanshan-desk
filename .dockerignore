@@ -1,0 +1,10 @@
+.git
+.env*
+.model*
+.desktop.json
+data*
+.venv*
+.artifacts
+__pycache__
+**/__pycache__
+*.sqlite*
