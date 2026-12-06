@@ -148,6 +148,7 @@ class PublicRuntime:
             c.execute('UPDATE quota SET tasks=tasks+?,rounds=rounds+?,audio=audio+?,previews=previews+? WHERE subject=? AND day=?',(task,rounds,audio,preview,subject,day()))
     def submit(self,pid,request_id,text='',tid=None,audio=None):
         require(isinstance(request_id,str) and re.fullmatch('[a-f0-9]{32}',request_id),'请求编号无效')
+        require(tid is None or isinstance(tid,str) and re.fullmatch('[a-f0-9]{32}',tid),'任务编号无效')
         require(isinstance(text,str) and len(text)<=12000,'每次最多12000字')
         require(bool(text.strip()) != bool(audio),'请提供文字或录音之一')
         duration=0
@@ -164,6 +165,7 @@ class PublicRuntime:
             if previous:
                 require(previous['fingerprint']==fp,'不能用同一编号提交不同内容。','conflict',409)
                 return {'task_id':previous['task'],'request_id':request_id}
+            require(not c.execute('SELECT 1 FROM turns WHERE id=?',(request_id,)).fetchone(),'请求编号不可用，请重新提交。','conflict',409)
             require(getattr(self.model,'key',False),'服务尚未连接，请稍后再试。','not_ready',503)
             if audio:require(getattr(self.voice,'key',False),'语音服务尚未连接，可以用文字继续。','voice_not_ready',503)
             require(c.execute("SELECT COUNT(*) FROM tasks WHERE owner=? AND status IN ('understanding','working')",(pid,)).fetchone()[0]==0,'我正在处理上一句，请稍等。','busy',409)
@@ -253,6 +255,7 @@ class PublicRuntime:
         writer.writerow([cell(x) for x in r['table']['columns']]);writer.writerows([[cell(x) for x in row] for row in r['table']['rows']])
         return ('\ufeff'+out.getvalue()).encode(),'text/csv; charset=utf-8','kanshan.csv'
     def speech(self,pid,event_id,part=0,preview=False):
+        require(preview or type(event_id) is int and event_id>0,'回应编号无效')
         with self.lock,self.db() as c:
             row=self.check(c,pid,True);prefs=json.loads(row['prefs']);require(not prefs['quiet'],'已开启勿扰。','quiet',409)
             require(bool(self.voice.key),'语音服务暂未连接。','voice_not_ready',503)

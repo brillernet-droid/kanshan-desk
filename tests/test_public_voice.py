@@ -83,7 +83,6 @@ class BudgetTests(unittest.TestCase):
             l=PublicLedger(Path(tmp)/'cost.db');cid=l.reserve('p','llm','m',1);l.finish(cid,1)
             with l.connect() as c:c.execute("UPDATE calls SET created_at='2020-01-01T00:00:00+00:00'")
             self.assertTrue(l.reserve('p','llm','m',1))
-if __name__=='__main__':unittest.main()
 
 class WaveTests(unittest.TestCase):
     def test_streaming_wav_sentinel_rebuilt(self):
@@ -97,3 +96,17 @@ class WaveTests(unittest.TestCase):
         repaired=p.synthesize('p','你好','stella')
         with wave.open(io.BytesIO(repaired)) as w:self.assertEqual(w.getnframes(),1200)
         ledger.finish.assert_called_once();ledger.failed.assert_not_called()
+
+class BoundaryTests(unittest.TestCase):
+    setUp=PublicTests.setUp
+    tearDown=PublicTests.tearDown
+    submit=PublicTests.submit
+    wait=PublicTests.wait
+    def test_invalid_task_identifier_is_400(self):self.assertEqual(self.submit(tid={}).status_code,400)
+    def test_other_owner_turn_id_is_not_reexecuted(self):
+        self.submit();self.wait();other=TestClient(self.app,base_url='https://testserver');other.get('/api/state');other.post('/api/settings',json={'consent':True})
+        self.assertEqual(other.post('/api/turns',json={'request_id':'a'*32,'text':'different visitor'}).status_code,409)
+    def test_speech_requires_real_event_id(self):self.assertEqual(self.client.post('/api/speech',json={'event_id':{}}).status_code,400)
+    def test_no_arbitrary_provider_configuration(self):self.assertEqual(self.client.post('/api/settings',json={'base_url':'http://127.0.0.1'}).status_code,400)
+
+if __name__=='__main__':unittest.main()
