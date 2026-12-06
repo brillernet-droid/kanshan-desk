@@ -77,7 +77,15 @@ flowchart LR
 
 维护者：[Liu,Shuning](https://github.com/brillernet-droid)（[@brillernet-droid](https://github.com/brillernet-droid)）。
 
-欢迎产品、设计、开发、测试和内容等不同形式的贡献；成员署名与贡献说明在本人确认后补充。
+### 团队成员
+
+| 姓名 | 学校 | 分工 |
+| --- | --- | --- |
+| XU,Ruiheng | 中山大学 | 硬件工程师 |
+| LIU,Xinyu | 北京大学 | 算法工程师 |
+| Wei,Yan | 北京体育大学 | 产品测试与开发 |
+
+欢迎产品、设计、开发、测试和内容等不同形式的贡献。
 
 感谢知乎黑客松提供的创作场景与刘看山形象素材，以及项目依赖的开源工具。角色素材来自知乎，不代表本项目由知乎官方出品或背书。
 
