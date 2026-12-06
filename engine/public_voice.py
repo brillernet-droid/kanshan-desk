@@ -269,6 +269,8 @@ class PublicRuntime:
         with self.lock,self.db() as c:self.check(c,pid);t=self.task(c,pid,tid);r=json.loads(t['result'])
         require(bool(r),'还没有可下载的成果。','not_ready',409)
         if 'sections' in r:
+            # Format a copy for export; keep the stored source metadata unchanged.
+            r['sources']=[{**s,'title':'['+s['id']+'] '+s['title']+(' — '+s['author'] if s.get('author') else '')} for s in r.get('sources',[])]
             out=io.BytesIO();word_document(t['title'],{'payload':r}).save(out)
             return out.getvalue(),'application/vnd.openxmlformats-officedocument.wordprocessingml.document','kanshan.docx'
         out=io.StringIO();writer=csv.writer(out)

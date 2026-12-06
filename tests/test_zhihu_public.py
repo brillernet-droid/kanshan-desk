@@ -64,6 +64,6 @@ class SearchTests(unittest.TestCase):
    time.sleep(.01)
   self.assertEqual(s['tasks'][0]['status'],'done',s)
   blob,_,_=r.export(pid,tid)
-  with zipfile.ZipFile(io.BytesIO(blob)) as z:xml=z.read('word/document.xml').decode();self.assertIn('https://www.zhihu.com/question/1/answer/2',xml);self.assertIn('短句追问',xml)
+  with zipfile.ZipFile(io.BytesIO(blob)) as z:xml=z.read('word/document.xml').decode();self.assertIn('https://www.zhihu.com/question/1/answer/2',xml);self.assertIn('短句追问',xml);self.assertIn('[Z1] 经验 — 作者',xml)
   r.pool.shutdown()
 if __name__=='__main__':unittest.main()
