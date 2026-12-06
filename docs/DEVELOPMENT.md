@@ -19,7 +19,7 @@ uvicorn public_server:create_app --factory --host 127.0.0.1 --port 8791 --worker
 - `KANSHAN_PUBLIC_CNY_PER_USD`：美元费用折算预算的保守系数，默认 8；不是实时汇率，应在部署前复核。
 - `KANSHAN_TRUST_PROXY`：仅托管平台受信反向代理后设为 1；应用端口不得另外直接暴露给不可信客户端。
 
-Render 使用 `render.yaml` 与 `Dockerfile.public`：单实例、Starter、1 GiB 持久盘。服务端密钥在控制台填写，origin 设置为实际分配的 HTTPS 域名。核算最新报价后再创建付费服务，服务器预算每月不超过 300 元；不自动升级。
+Render 使用 `render.yaml` 与 `Dockerfile.public`：单实例、Starter、1 GiB 持久盘。服务端密钥在控制台填写，origin 设置为实际分配的 HTTPS 域名。部署前请核算托管费用。
 
 公开服务器不导入原本机配置、数据库、登录态或工作台执行器。此目录复用桌面项目的模型适配、文稿校验和 Word 导出模块；公开会话与配额使用单独运行时。
 
